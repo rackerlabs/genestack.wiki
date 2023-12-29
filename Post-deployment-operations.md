@@ -54,7 +54,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack flavo
 #### Ubuntu 22.04 (Jammy)
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
@@ -80,7 +80,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 #### Ubuntu 20.04 (Focal)
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
@@ -108,7 +108,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 #### Debian 12
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 https://cloud.debian.org/cdimage/cloud/bookworm/latest/debian-12-genericcloud-amd64.qcow2
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 https://cloud.debian.org/cdimage/cloud/bookworm/latest/debian-12-genericcloud-amd64.qcow2
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
@@ -134,7 +134,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 #### Debian 11
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 https://cloud.debian.org/cdimage/cloud/bullseye/latest/debian-11-genericcloud-amd64.qcow2
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 https://cloud.debian.org/cdimage/cloud/bullseye/latest/debian-11-genericcloud-amd64.qcow2
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
@@ -162,7 +162,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 #### Centos Stream 8
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 http://cloud.centos.org/centos/8-stream/x86_64/images/CentOS-Stream-GenericCloud-8-latest.x86_64.qcow2
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 http://cloud.centos.org/centos/8-stream/x86_64/images/CentOS-Stream-GenericCloud-8-latest.x86_64.qcow2
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
@@ -188,7 +188,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 #### Centos Stream 9
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 http://cloud.centos.org/centos/9-stream/x86_64/images/CentOS-Stream-GenericCloud-9-latest.x86_64.qcow2
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 http://cloud.centos.org/centos/9-stream/x86_64/images/CentOS-Stream-GenericCloud-9-latest.x86_64.qcow2
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
@@ -216,7 +216,7 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 #### Leap 15
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -s -m 10 --retry 0 https://download.opensuse.org/distribution/leap/15.5/appliances/openSUSE-Leap-15.5-Minimal-VM.x86_64-kvm-and-xen.qcow2
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL -m 10 --retry 0 https://download.opensuse.org/distribution/leap/15.5/appliances/openSUSE-Leap-15.5-Minimal-VM.x86_64-kvm-and-xen.qcow2
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
                        --progress \
                        --disk-format qcow2 \
