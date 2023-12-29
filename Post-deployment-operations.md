@@ -159,32 +159,6 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
 
 ### Get CentOS
 
-#### Centos Stream 8
-
-``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL --retry 0 http://cloud.centos.org/centos/8-stream/x86_64/images/CentOS-Stream-GenericCloud-8-latest.x86_64.qcow2
-kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
-                       --progress \
-                       --disk-format qcow2 \
-                       --container-format bare \
-                       --public \
-                       --file /tmp/img.qcow2 \
-                       --property hw_scsi_model=virtio-scsi \
-                       --property hw_disk_bus=scsi \
-                       --property hw_vif_multiqueue_enabled=true \
-                       --property hw_qemu_guest_agent=yes \
-                       --property hypervisor_type=kvm \
-                       --property img_config_drive=optional \
-                       --property hw_machine_type=q35 \
-                       --property hw_firmware_type=uefi \
-                       --property os_require_quiesce=yes \
-                       --property os_type=linux \
-                       --property os_admin_user=centos \
-                       --property os_distro=centos \
-                       --property os_version=8 \
-                       CentOS-Stream-8
-```
-
 #### Centos Stream 9
 
 ``` shell
@@ -209,6 +183,32 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
                        --property os_distro=centos \
                        --property os_version=9 \
                        CentOS-Stream-9
+```
+
+#### Centos Stream 8
+
+``` shell
+kubectl --namespace openstack exec -ti openstack-admin-client -- curl -o /tmp/img.qcow2 -iL --retry 0 http://cloud.centos.org/centos/8-stream/x86_64/images/CentOS-Stream-GenericCloud-8-latest.x86_64.qcow2
+kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image create \
+                       --progress \
+                       --disk-format qcow2 \
+                       --container-format bare \
+                       --public \
+                       --file /tmp/img.qcow2 \
+                       --property hw_scsi_model=virtio-scsi \
+                       --property hw_disk_bus=scsi \
+                       --property hw_vif_multiqueue_enabled=true \
+                       --property hw_qemu_guest_agent=yes \
+                       --property hypervisor_type=kvm \
+                       --property img_config_drive=optional \
+                       --property hw_machine_type=q35 \
+                       --property hw_firmware_type=uefi \
+                       --property os_require_quiesce=yes \
+                       --property os_type=linux \
+                       --property os_admin_user=centos \
+                       --property os_distro=centos \
+                       --property os_version=8 \
+                       CentOS-Stream-8
 ```
 
 ### Get openSUSE Leap
