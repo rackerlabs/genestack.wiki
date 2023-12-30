@@ -19,12 +19,10 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack ident
 Groups are useful when assigning special roles or permissions to lots of users.
 
 ``` shell
-openstack group add rackspace_users
+kubectl --namespace openstack exec -ti openstack-admin-client -- openstack group create --domain rackspace_cloud_domain rackspace_users
 ```
 
 #### Create the mapping for our identity provider
-
-
 
 You're also welcome to generate your own mapping to suit your needs; however, if you want to use the example mapping (which is suitable for production) you can.
 
@@ -295,3 +293,12 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack image
  
 ## Create Shared Provider Networks
 
+## Add Octavia Roles to our groups / users
+
+Before users can "use" octavia they'll need to have been given a role. In the following example we're assigning the role `load-balancer_member` to the group `rackspace_users` and ensuring that the role is inherited.
+
+``` shell
+kubectl --namespace openstack exec -ti openstack-admin-client -- openstack role add --domain rackspace_cloud_domain --group-domain rackspace_cloud_domain --group rackspace_users load-balancer_member
+```
+
+> You can validate that the role has been assigned to the group and domain using the `openstack role assignment list`
