@@ -14,13 +14,67 @@ kubectl --namespace openstack exec -ti openstack-admin-client -- openstack domai
 kubectl --namespace openstack exec -ti openstack-admin-client -- openstack identity provider create --remote-id rackspace --domain rackspace_cloud_domain rackspace
 ```
 
-#### Create the mapping for our identity provider
+#### Create a users group
 
-You're welcome to generate your own mapping to suit your needs; however, if you want to use the example mapping (which is suitable for production) you can. Get the mapping with the following command.
+Groups are useful when assigning special roles or permissions to lots of users.
 
 ``` shell
-kubectl --namespace openstack exec -ti openstack-admin-client -- curl -s https://raw.githubusercontent.com/cloudnull/keystone-rxt/main/files/mapping.json -o /tmp/mapping.json
+openstack group add rackspace_users
 ```
+
+#### Create the mapping for our identity provider
+
+
+
+You're also welcome to generate your own mapping to suit your needs; however, if you want to use the example mapping (which is suitable for production) you can.
+
+``` json
+[
+    {
+        "local": [
+            {
+                "user": {
+                    "name": "{0}",
+                    "email": "{1}"
+                }
+            },
+            {
+                "projects": [
+                    {
+                        "name": "{2}_Flex",
+                        "roles": [
+                            {
+                                "name": "member"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "group": {
+                    "name": "rackspace_users",
+                    "domain": {
+                        "name": "rackspace_cloud_domain"
+                    }
+                }
+            }
+        ],
+        "remote": [
+            {
+                "type": "RXT_UserName"
+            },
+            {
+                "type": "RXT_Email"
+            },
+            {
+                "type": "RXT_TenantName"
+            }
+        ]
+    }
+]
+```
+
+> Save the mapping to a local file before uploading it to keystone. In the examples, the mapping is stored at `/tmp/mapping.json`.
 
 Now register the mapping within Keystone.
 
