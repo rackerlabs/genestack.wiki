@@ -44,7 +44,9 @@ cd /opt/genestack/submodules/kubespray/inventory
 ln -s /opt/genestack/openstack-flex
 ```
 
-## Build our charts
+## Build The OpenStack-Helm Charts
+
+> To build helm charts you're going to need `helm`. If you don't have that installed on your local system run the install following the [upstream guide](https://helm.sh/docs/intro/install).
 
 Assuming the code is in the place you will run the deployment from, and execute `kubectl`, run the following commands to build the helm charts in place.
 
