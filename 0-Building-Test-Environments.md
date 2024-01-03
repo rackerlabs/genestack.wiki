@@ -2,7 +2,7 @@
 
 [![asciicast](https://asciinema.org/a/629776.svg)](https://asciinema.org/a/629776)
 
-## Create an Environment
+# Create a Test Environment
 If deploying in a lab environment on an OpenStack cloud, you can run the `infra-deploy.yaml` playbook which will create all of the resources needed to operate the test environment.
 
 Before running the `infra-deploy.yaml` playbook, be sure you have the ansible `openstack.cloud` collection installed.
