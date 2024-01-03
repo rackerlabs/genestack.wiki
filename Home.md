@@ -30,7 +30,7 @@ The basic setup is using venv, make sure you have the required packages installe
 export LC_ALL=C.UTF-8
 mkdir ~/.venvs
 python3 -m venv ~/.venvs/kubespray
-.venvs/kubespray/bin/pip install pip  --upgrade
+~/.venvs/kubespray/bin/pip install pip  --upgrade
 source ~/.venvs/kubespray/bin/activate
 pip install -r /opt/genestack/submodules/kubespray/requirements.txt
 ```
