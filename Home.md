@@ -37,7 +37,7 @@ pip install -r /opt/genestack/submodules/kubespray/requirements.txt
 
 ### Optional - Link the `openstack-flex` inventory into the `kubespray` submodule
 
-The inventory defaults are in the root of this repo and can be symlinked into your kubspray environment. Th inventory and group variable examples are used to deploy Kubespray which is the foundation of our Kubernetes environment. This is not needed if you have provided Kubernetes through other means.
+The inventory defaults are in the root of this repo and can be symlinked into your kubspray environment. The inventory and group variable examples are used to deploy Kubespray which is the foundation of our Kubernetes environment. This is not needed if you have provided Kubernetes through other means.
 
 ``` shell
 cd /opt/genestack/submodules/kubespray/inventory
@@ -50,7 +50,7 @@ ln -s /opt/genestack/openstack-flex
 
 Assuming the code is in the place you will run the deployment from, and execute `kubectl`, run the following commands to build the helm charts in place.
 
-> These commands will build eveything OSH provides. However, if you don't need everything under the sun you could also build charts as needed.
+> These commands will build everything OSH provides. However, if you don't need everything under the sun you could also build charts as needed.
 
 ``` shell
 # Export OSH variables
