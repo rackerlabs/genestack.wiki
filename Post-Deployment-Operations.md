@@ -261,7 +261,6 @@ openstack --os-cloud default image create \
           --property hypervisor_type=kvm \
           --property img_config_drive=optional \
           --property hw_machine_type=q35 \
-          --property hw_firmware_type=uefi \
           --property os_require_quiesce=yes \
           --property os_type=linux \
           --property os_admin_user=centos \
@@ -315,7 +314,6 @@ openstack --os-cloud default image create \
           --property hypervisor_type=kvm \
           --property img_config_drive=optional \
           --property hw_machine_type=q35 \
-          --property hw_firmware_type=uefi \
           --property os_require_quiesce=yes \
           --property os_type=linux \
           --property os_admin_user=opensuse \
