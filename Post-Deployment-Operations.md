@@ -329,25 +329,48 @@ The following commands are examples of creating several different network types.
 ### Flat Network
 
 ``` shell
-openstack --os-cloud default network create --share --availability-zone-hint nova --external --provider-network-type flat --provider-physical-network physnet1 flat
+openstack --os-cloud default network create --share \
+                                            --availability-zone-hint nova \
+                                            --external \
+                                            --provider-network-type flat \
+                                            --provider-physical-network physnet1 \
+                                            flat
 ```
 
 ### Flat Subnet
 
 ``` shell
-openstack --os-cloud default subnet create --subnet-range 172.16.24.0/22 --gateway 172.16.24.2 --dns-nameserver 172.16.24.2 --allocation-pool start=172.16.25.150,end=172.16.25.200 --dhcp --network flat flat_subnet
+openstack --os-cloud default subnet create --subnet-range 172.16.24.0/22 \
+                                           --gateway 172.16.24.2 \
+                                           --dns-nameserver 172.16.24.2 \
+                                           --allocation-pool start=172.16.25.150,end=172.16.25.200 \
+                                           --dhcp \
+                                           --network flat \
+                                           flat_subnet
 ```
 
 ### VLAN Network
 
 ``` shell
-openstack --os-cloud default network create --share --availability-zone-hint nova --external --provider-segment 404 --provider-network-type vlan --provider-physical-network physnet1 vlan404
+openstack --os-cloud default network create --share \
+                                            --availability-zone-hint nova \
+                                            --external \
+                                            --provider-segment 404 \
+                                            --provider-network-type vlan \
+                                            --provider-physical-network physnet1 \
+                                            vlan404
 ```
 
 ### VLAN Subnet
 
 ``` shell
-openstack --os-cloud default subnet create --subnet-range 10.10.10.0/23 --gateway 10.10.10.1 --dns-nameserver 10.10.10.1 --allocation-pool start=10.10.11.10,end=10.10.11.254 --dhcp --network vlan404 vlan404_subnet
+openstack --os-cloud default subnet create --subnet-range 10.10.10.0/23 \
+                                           --gateway 10.10.10.1 \
+                                           --dns-nameserver 10.10.10.1 \
+                                           --allocation-pool start=10.10.11.10,end=10.10.11.254 \
+                                           --dhcp \
+                                           --network vlan404 \
+                                           vlan404_subnet
 ```
 
 ### L3 (Tenant) Network
@@ -359,7 +382,13 @@ openstack --os-cloud default network create l3
 ### L3 (Tenant) Subnet
 
 ``` shell
-openstack --os-cloud default subnet create --subnet-range 10.0.10.0/24 --gateway 10.0.10.1 --dns-nameserver 1.1.1.1 --allocation-pool start=10.0.10.2,end=10.0.10.254 --dhcp --network l3 l3_subnet
+openstack --os-cloud default subnet create --subnet-range 10.0.10.0/24 \
+                                           --gateway 10.0.10.1 \
+                                           --dns-nameserver 1.1.1.1 \
+                                           --allocation-pool start=10.0.10.2,end=10.0.10.254 \
+                                           --dhcp \
+                                           --network l3 \
+                                           l3_subnet
 ```
 
 ## Add Octavia Roles to our groups / users
@@ -367,7 +396,11 @@ openstack --os-cloud default subnet create --subnet-range 10.0.10.0/24 --gateway
 Before users can "use" octavia they'll need to have been given a role. In the following example we're assigning the role `load-balancer_member` to the group `rackspace_users` and ensuring that the role is inherited.
 
 ``` shell
-openstack --os-cloud default role add --domain rackspace_cloud_domain --group-domain rackspace_cloud_domain --group rackspace_users --inherited load-balancer_member
+openstack --os-cloud default role add --domain rackspace_cloud_domain \
+                                      --group-domain rackspace_cloud_domain \
+                                      --group rackspace_users \
+                                      --inherited \
+                                      load-balancer_member
 ```
 
 > You can validate that the role has been assigned to the group and domain using the `openstack role assignment list`
