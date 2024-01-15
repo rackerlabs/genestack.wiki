@@ -47,14 +47,6 @@ openstack --os-cloud default domain create rackspace_cloud_domain
 openstack --os-cloud default identity provider create --remote-id rackspace --domain rackspace_cloud_domain rackspace
 ```
 
-#### Create a users group
-
-Groups are useful when assigning special roles or permissions to lots of users.
-
-``` shell
-openstack --os-cloud default group create --domain rackspace_cloud_domain rackspace_users
-```
-
 #### Create the mapping for our identity provider
 
 You're also welcome to generate your own mapping to suit your needs; however, if you want to use the example mapping (which is suitable for production) you can.
@@ -76,18 +68,16 @@ You're also welcome to generate your own mapping to suit your needs; however, if
                         "roles": [
                             {
                                 "name": "member"
+                            },
+                            {
+                                "name": "load-balancer_member"
+                            },
+                            {
+                                "name": "heat_stack_user"
                             }
                         ]
                     }
                 ]
-            },
-            {
-                "group": {
-                    "name": "rackspace_users",
-                    "domain": {
-                        "name": "rackspace_cloud_domain"
-                    }
-                }
             }
         ],
         "remote": [
@@ -99,6 +89,99 @@ You're also welcome to generate your own mapping to suit your needs; however, if
             },
             {
                 "type": "RXT_TenantName"
+            },
+            {
+                "type": "RXT_orgPersonType",
+                "any_one_of": [
+                    "admin"
+                ]
+            }
+        ]
+    },
+    {
+        "local": [
+            {
+                "user": {
+                    "name": "{0}",
+                    "email": "{1}"
+                }
+            },
+            {
+                "projects": [
+                    {
+                        "name": "{2}_Flex",
+                        "roles": [
+                            {
+                                "name": "reader"
+                            },
+                            {
+                                "name": "load-balancer_observer"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "remote": [
+            {
+                "type": "RXT_UserName"
+            },
+            {
+                "type": "RXT_Email"
+            },
+            {
+                "type": "RXT_TenantName"
+            },
+            {
+                "type": "RXT_orgPersonType",
+                "not_any_of": [
+                    "admin"
+                ]
+            }
+        ]
+    },
+    {
+        "local": [
+            {
+                "user": {
+                    "name": "{0}",
+                    "email": "{1}"
+                }
+            },
+            {
+                "projects": [
+                    {
+                        "name": "{2}_Flex",
+                        "roles": [
+                            {
+                                "name": "reader"
+                            },
+                            {
+                                "name": "load-balancer_observer"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "remote": [
+            {
+                "type": "RXT_UserName"
+            },
+            {
+                "type": "RXT_Email"
+            },
+            {
+                "type": "RXT_TenantName"
+            },
+            {
+                "type": "RXT_orgPersonType",
+                "not_any_of": [
+                    "admin",
+                    "creator",
+                    "default",
+                    "tenant-access"
+                ]
             }
         ]
     }
