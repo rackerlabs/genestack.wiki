@@ -22,6 +22,15 @@ Run the test infrastructure deployment.
 ansible-playbook -i localhost, infra-deploy.yaml
 ```
 
+Here's an example where all of the cloud defaults have been overriden to use known options within my OpenStack Cloud environment.
+
+``` shell
+ansible-playbook -i localhost, infra-deploy.yaml -e os_image_id=Ubuntu-22.04 \
+                                                 -e os_cloud_name=rxt-dfw \
+                                                 -e os_launcher_flavor=m1.medium \
+                                                 -e os_node_flavor=m1.extra_large
+```
+
 The test infrastructure will create the following OpenStack resources.
 
 * Neutron Network/Subnet
