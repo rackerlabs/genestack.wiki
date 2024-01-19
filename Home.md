@@ -49,11 +49,7 @@ ln -s /opt/genestack/openstack-flex
 > To build helm charts you're going to need `helm`. If you don't have that installed on your local system run the install following the [upstream guide](https://helm.sh/docs/intro/install) for other OS outside Ubuntu:
 
 ``` shell
-curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null
-sudo apt-get install apt-transport-https --yes
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
-sudo apt update
-sudo apt install helm
+snap install helm --classic
 ```
 
 Assuming the code is in the place you will run the deployment from, and execute `kubectl`, run the following commands to build the helm charts in place.
