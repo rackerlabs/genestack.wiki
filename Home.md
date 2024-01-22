@@ -14,56 +14,48 @@ git clone --recurse-submodules -j4 https://github.com/rackerlabs/genestack /opt/
 
 ## Basic Setup
 
-Install some base packages that will be needed in our environment.
+The basic setup requires ansible, ansible collection and helm installed to install Kubernetes and OpenStack Helm:
+
+The environment variable `GENESTACK_PRODUCT` is used to bootstrap specific configurations and alters playbook handling.
+It is persisted at /etc/genestack/product` for subsequent executions, it only has to be used once.
 
 ``` shell
-apt update
-apt install jq make python3-venv -y
+GENESTACK_PRODUCT=openstack-enterprise
+#GENESTACK_PRODUCT=openstack-flex
+
+/opt/genestack/bootstrap.sh
 ```
 
+Once the bootstrap is completed the default Kubernetes provider will be configured inside `/etc/genestack/provider`
 
-## Create a Working virtual environment
+The ansible inventory is expected at `/etc/genestack/inventory`
 
-The basic setup is using venv, make sure you have the required packages installed to facilitate that need.
+## Prepare hosts for installation
 
 ``` shell
-export LC_ALL=C.UTF-8
-mkdir ~/.venvs
-python3 -m venv ~/.venvs/kubespray
-~/.venvs/kubespray/bin/pip install pip  --upgrade
-source ~/.venvs/kubespray/bin/activate
-pip install -r /opt/genestack/submodules/kubespray/requirements.txt
+source /opt/genestack/scripts/genestack.rc
+cd /opt/genestack/playbooks
+
+ansible-playbook host-setup.yml
 ```
 
-### Optional - Link the `openstack-flex` inventory into the `kubespray` submodule
+## Installing Kubernetes
 
-The inventory defaults are in the root of this repo and can be symlinked into your kubspray environment. The inventory and group variable examples are used to deploy Kubespray which is the foundation of our Kubernetes environment. This is not needed if you have provided Kubernetes through other means.
+Currently only the k8s provider kubespray is supported and included as submodule into the code base.
+A default inventory file for kubespray is provided at `/etc/genestack/inventory` and must be modified.
+Existing OpenStack Ansible inventory can be converted using the `/opt/genestack/scripts/convert_osa_inventory.py`
+script which provides a `hosts.yml`
+
+Once the inventory is updated and configuration altered (networking etc), the Kubernetes cluster can be initialized with
 
 ``` shell
-cd /opt/genestack/submodules/kubespray/inventory
-ln -s /opt/genestack/openstack-flex
+source /opt/genestack/scripts/genestack.rc
+cd /opt/genestack/submodules/kubespray
+
+ansible-playbook cluster.yml
 ```
 
-## Build The OpenStack-Helm Charts
-
-> To build helm charts you're going to need `helm`. If you don't have that installed on your local system run the install following the [upstream guide](https://helm.sh/docs/intro/install) for other OS outside Ubuntu:
-
-``` shell
-snap install helm --classic
-```
-
-Assuming the code is in the place you will run the deployment from, and execute `kubectl`, run the following commands to build the helm charts in place.
-
-> These commands will build everything OSH provides. However, if you don't need everything under the sun you could also build charts as needed.
-
-``` shell
-# Export OSH variables
-export CONTAINER_DISTRO_NAME=ubuntu
-export CONTAINER_DISTRO_VERSION=jammy
-export OPENSTACK_RELEASE=2023.1
-export OSH_DEPLOY_MULTINODE=True
-
-# Run make for everything.
+## Run make for everything.
 cd /opt/genestack/submodules/openstack-helm
 make all
 
