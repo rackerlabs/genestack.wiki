@@ -487,3 +487,16 @@ openstack --os-cloud default role add --domain rackspace_cloud_domain \
 ```
 
 > You can validate that the role has been assigned to the group and domain using the `openstack role assignment list`
+
+# Third Party Integration
+
+## OSIE Deployment
+
+``` shell
+helm upgrade --install osie osie/osie \
+             --namespace=osie \
+             --create-namespace \
+             --wait \
+             --timeout 120m \
+             -f /opt/genestack/helm-configs/osie/osie-helm-overrides.yaml
+```
