@@ -56,6 +56,7 @@ ansible-playbook cluster.yml
 ```
 
 ## Run make for everything.
+``` shell
 cd /opt/genestack/submodules/openstack-helm
 make all
 
