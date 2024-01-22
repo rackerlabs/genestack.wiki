@@ -93,93 +93,9 @@ You're also welcome to generate your own mapping to suit your needs; however, if
             {
                 "type": "RXT_orgPersonType",
                 "any_one_of": [
-                    "admin"
-                ]
-            }
-        ]
-    },
-    {
-        "local": [
-            {
-                "user": {
-                    "name": "{0}",
-                    "email": "{1}"
-                }
-            },
-            {
-                "projects": [
-                    {
-                        "name": "{2}_Flex",
-                        "roles": [
-                            {
-                                "name": "reader"
-                            },
-                            {
-                                "name": "load-balancer_observer"
-                            }
-                        ]
-                    }
-                ]
-            }
-        ],
-        "remote": [
-            {
-                "type": "RXT_UserName"
-            },
-            {
-                "type": "RXT_Email"
-            },
-            {
-                "type": "RXT_TenantName"
-            },
-            {
-                "type": "RXT_orgPersonType",
-                "not_any_of": [
-                    "admin"
-                ]
-            }
-        ]
-    },
-    {
-        "local": [
-            {
-                "user": {
-                    "name": "{0}",
-                    "email": "{1}"
-                }
-            },
-            {
-                "projects": [
-                    {
-                        "name": "{2}_Flex",
-                        "roles": [
-                            {
-                                "name": "reader"
-                            },
-                            {
-                                "name": "load-balancer_observer"
-                            }
-                        ]
-                    }
-                ]
-            }
-        ],
-        "remote": [
-            {
-                "type": "RXT_UserName"
-            },
-            {
-                "type": "RXT_Email"
-            },
-            {
-                "type": "RXT_TenantName"
-            },
-            {
-                "type": "RXT_orgPersonType",
-                "not_any_of": [
                     "admin",
-                    "creator",
                     "default",
+                    "user-admin",
                     "tenant-access"
                 ]
             }
