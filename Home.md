@@ -57,9 +57,9 @@ ansible-playbook cluster.yml
 
 ## Run make for everything.
 ``` shell
-cd /opt/genestack/submodules/openstack-helm
+cd /opt/genestack/submodules/openstack-helm &&
 make all
 
-cd /opt/genestack/submodules/openstack-helm-infra
+cd /opt/genestack/submodules/openstack-helm-infra &&
 make all
 ```
