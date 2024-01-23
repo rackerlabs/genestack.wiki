@@ -4,25 +4,31 @@
 
 The information on this page is only needed when building an environment in Virtual Machines.
 
-# Create a Test Environment
+## Create a Test Environment
+
+> This is used to deploy new infra on an existing OpenStack cloud. If you're deploying on baremetal this step can be skipped.
 
 If deploying in a lab environment on an OpenStack cloud, you can run the `infra-deploy.yaml` playbook which will create all of the resources needed to operate the test environment.
 
-Before running the `infra-deploy.yaml` playbook, be sure you have the ansible `openstack.cloud` collection installed.
+Before running the `infra-deploy.yaml` playbook, be sure you have the required ansible collections installed.
 
 ``` shell
-ansible-galaxy collection install openstack.cloud --force
+ansible-galaxy collection install -r ansible-collection-requirements.yml
+```
+
+Move to the ansible playbooks directory within Genestack.
+
+``` shell
+cd ansible/playbooks
 ```
 
 Run the test infrastructure deployment.
-
-> This is used to deploy new infra on an existing OpenStack cloud. If you're deploying on baremetal this step can be skipped.
 
 ``` shell
 ansible-playbook -i localhost, infra-deploy.yaml
 ```
 
-Here's an example where all of the cloud defaults have been overriden to use known options within my OpenStack Cloud environment.
+Here's an example where all of the cloud defaults have been overridden to use known options within my OpenStack Cloud environment.
 
 ``` shell
 ansible-playbook -i localhost, infra-deploy.yaml -e os_image_id=Ubuntu-22.04 \
