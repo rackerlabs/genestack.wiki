@@ -45,3 +45,9 @@ The result of the playbook will look something like this.
 * The first three nodes within the build playbook will be assumed as controllers
 * The last three nodes will be assumed to be storage nodes with 3 volumes attached to them each
 * All other nodes will be assumed to be compute nodes.
+
+### Running the deployment
+
+The lab deployment playbook will build an environment suitable for running Genestack, however, it does not by itself run the full deployment. Once your resources are online, you can login to the "launcher" node and begin running the deployment. To make things fairly simple, the working development directory will be sync'd to the launcher node, along with keys and your generated inventory.
+
+> If you're wanting to inspect the generated inventory, you can find it in your home directory.
