@@ -6,7 +6,7 @@ The information on this page is only needed when building an environment in Virt
 
 ## Create a Test Environment
 
-> This is used to deploy new infra on an existing OpenStack cloud. If you're deploying on baremetal this step can be skipped.
+> This is used to deploy new infra on an existing OpenStack cloud. If you're deploying on baremetal this document can be skipped.
 
 If deploying in a lab environment on an OpenStack cloud, you can run the `infra-deploy.yaml` playbook which will create all of the resources needed to operate the test environment.
 
