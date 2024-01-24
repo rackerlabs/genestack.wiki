@@ -1,6 +1,6 @@
 Once the environment is online, proceed to login to the environment and begin the deployment normally. You'll find the launch node has everything needed, in the places they belong, to get the environment online.
 
-### Retrieve the kube config
+### Install `kubectl`
 
 Install the `kubectl` tool.
 
@@ -9,6 +9,8 @@ curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stabl
 sudo mv kubectl /usr/local/bin/
 sudo chmod +x /usr/local/bin/kubectl
 ```
+
+### Retrieve the kube config
 
 Retrieve the kube config from our first controller.
 
