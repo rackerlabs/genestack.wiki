@@ -45,7 +45,7 @@ While the ansible-playbook command should work as is with the sourced environmen
 
 ``` shell
 # Example overriding things on the CLI
-ansible-playbook host-setup.yml -inventory /etc/genestack/inventory/openstack-flex-inventory.ini \
+ansible-playbook host-setup.yml --inventory /etc/genestack/inventory/openstack-flex-inventory.ini \
                                 --private-key /home/ubuntu/.ssh/openstack-flex-keypair.key
 ```
 
