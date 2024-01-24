@@ -57,3 +57,7 @@ The result of the playbook will look something like this.
 The lab deployment playbook will build an environment suitable for running Genestack, however, it does not by itself run the full deployment. Once your resources are online, you can login to the "launcher" node and begin running the deployment. To make things fairly simple, the working development directory will be sync'd to the launcher node, along with keys and your generated inventory.
 
 > If you're wanting to inspect the generated inventory, you can find it in your home directory.
+
+## Post Build
+
+Once the environment is online, proceed to login to the environment and begin the deployment normally. You'll find the launch node has everything needed, in the places they belong, to get the environment online.
