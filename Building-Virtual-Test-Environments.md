@@ -57,36 +57,3 @@ The result of the playbook will look something like this.
 The lab deployment playbook will build an environment suitable for running Genestack, however, it does not by itself run the full deployment. Once your resources are online, you can login to the "launcher" node and begin running the deployment. To make things fairly simple, the working development directory will be sync'd to the launcher node, along with keys and your generated inventory.
 
 > If you're wanting to inspect the generated inventory, you can find it in your home directory.
-
-## Post Build
-
-Once the environment is online, proceed to login to the environment and begin the deployment normally. You'll find the launch node has everything needed, in the places they belong, to get the environment online.
-
-### Retrieve the kube config
-
-Install the `kubectl` tool.
-
-``` shell
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-sudo mv kubectl /usr/local/bin/
-sudo chmod +x /usr/local/bin/kubectl
-```
-
-Retrieve the kube config from our first controller.
-
-> In the following example, X.X.X.X is expected to be the first controller.
-
-> In the following example, ubuntu is the assumed user.
-
-``` shell
-mkdir -p ~/.kube
-rsync -e "ssh -F ${HOME}/.ssh/openstack-flex-keypair.config" \
-      --rsync-path="sudo rsync" \
-      -avz ubuntu@X.X.X.X:/root/.kube/config "${HOME}/.kube/config"
-```
-
-Edit the kube config to point at the first controller.
-
-``` shell
-sed -i 's@server.*@server: https://X.X.X.X:6443@g' "${HOME}/.kube/config"
-```
