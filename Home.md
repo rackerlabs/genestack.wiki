@@ -37,11 +37,11 @@ The ansible inventory is expected at `/etc/genestack/inventory`
 ``` shell
 source /opt/genestack/scripts/genestack.rc
 cd /opt/genestack/ansible/playbooks
-
 ansible-playbook host-setup.yml
 ```
+> The RC file sets a number of environment variables that help ansible to run in a more easy to understand way.
 
-While the ansible-playbook command should work as is with the sourced environment variables, sometimes it's necessary to set some overrides on the command line, which is always possible to do.
+While the `ansible-playbook` command should work as is with the sourced environment variables, sometimes it's necessary to set some overrides on the command line. The following example highlights a couple of overrides that are generally useful.
 
 ``` shell
 # Example overriding things on the CLI
