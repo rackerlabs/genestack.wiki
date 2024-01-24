@@ -30,26 +30,8 @@ export GENESTACK_PRODUCT=openstack-enterprise
 
 Once the bootstrap is completed the default Kubernetes provider will be configured inside `/etc/genestack/provider`
 
-The ansible inventory is expected at `/etc/genestack/inventory`
+## Run `make` for our helm components
 
-## Prepare hosts for installation
-
-``` shell
-source /opt/genestack/scripts/genestack.rc
-cd /opt/genestack/ansible/playbooks
-ansible-playbook host-setup.yml
-```
-> The RC file sets a number of environment variables that help ansible to run in a more easy to understand way.
-
-While the `ansible-playbook` command should work as is with the sourced environment variables, sometimes it's necessary to set some overrides on the command line. The following example highlights a couple of overrides that are generally useful.
-
-``` shell
-# Example overriding things on the CLI
-ansible-playbook host-setup.yml --inventory /etc/genestack/inventory/openstack-flex-inventory.ini \
-                                --private-key /home/ubuntu/.ssh/openstack-flex-keypair.key
-```
-
-## Run make for everything.
 ``` shell
 cd /opt/genestack/submodules/openstack-helm &&
 make all
