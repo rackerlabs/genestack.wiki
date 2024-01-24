@@ -30,6 +30,14 @@ export GENESTACK_PRODUCT=openstack-enterprise
 
 Once the bootstrap is completed the default Kubernetes provider will be configured inside `/etc/genestack/provider`
 
+### Install Helm
+
+There are lots of ways to install helm, check the upstream [docs](https://helm.sh/docs/intro/install/) to learn more about installing helm.
+
+``` shell
+curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+```
+
 ## Run `make` for our helm components
 
 ``` shell
