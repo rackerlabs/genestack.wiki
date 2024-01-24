@@ -36,9 +36,17 @@ The ansible inventory is expected at `/etc/genestack/inventory`
 
 ``` shell
 source /opt/genestack/scripts/genestack.rc
-cd /opt/genestack/playbooks
+cd /opt/genestack/ansible/playbooks
 
 ansible-playbook host-setup.yml
+```
+
+While the ansible-playbook command should work as is with the sourced environment variables, sometimes it's necessary to set some overrides on the command line, which is always possible to do.
+
+``` shell
+# Example overriding things on the CLI
+ansible-playbook host-setup.yml -inventory /etc/genestack/inventory/openstack-flex-inventory.ini \
+                                --private-key /home/ubuntu/.ssh/openstack-flex-keypair.key
 ```
 
 ## Installing Kubernetes
