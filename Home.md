@@ -29,21 +29,3 @@ export GENESTACK_PRODUCT=openstack-enterprise
 > If running this command with `sudo`, be sure to run with `-E`. `sudo -E /opt/genestack/bootstrap.sh`. This will ensure your active environment is passed into the bootstrap command.
 
 Once the bootstrap is completed the default Kubernetes provider will be configured inside `/etc/genestack/provider`
-
-### Install Helm
-
-There are lots of ways to install helm, check the upstream [docs](https://helm.sh/docs/intro/install/) to learn more about installing helm.
-
-``` shell
-curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-```
-
-## Run `make` for our helm components
-
-``` shell
-cd /opt/genestack/submodules/openstack-helm &&
-make all
-
-cd /opt/genestack/submodules/openstack-helm-infra &&
-make all
-```
