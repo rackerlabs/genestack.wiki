@@ -6,7 +6,7 @@ Running upgrades with Kubespary is handled by the `upgrade-cluster.yml` playbook
 
 1. An upgrade can only handle one major jump.  If you're running 1.26 and want to go to 1.28, you'll need to upgrade to 1.27 first and repeat the process until you land on the desired version.
 
-2. The upgrade playbook will drain and move workloads around to ensure the environment maximizes uptime. While maximizing uptime makes for incredible user experiences, it does mean the process of executing an upgrade can be very long; plan accordingly.
+2. The upgrade playbook will drain and move workloads around to ensure the environment maximizes uptime. While maximizing uptime makes for incredible user experiences, it does mean the process of executing an upgrade can be very long (2+ hours is normal); plan accordingly.
 
 ## Preparing the upgrade
 
