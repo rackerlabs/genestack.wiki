@@ -1,0 +1,35 @@
+Upgrades within the Kubernetes ecosystem are plentiful and happen often. While upgrades are not something that we want to process all the time, it is something that we want to be able to confidently process. With our Kubernetes providers, upgrades are handled in a way that maximizes uptime and should mostly not force resources into data-plane downtime.
+
+# Kubespray
+
+Running upgrades with Kubespary is handled by the `upgrade-cluster.yml` playbook. While this playbook works, it does have a couple of caveats.
+
+1. An upgrade can only handle one major jump.  If you're running 1.26 and want to go to 1.28, you'll need to upgrade to 1.27 first and repeat the process until you land on the desired version.
+
+2. The upgrade playbook will drain and move workloads around to ensure the environment maximizes uptime. While maximizing uptime makes for incredible user experiences, it does mean the process of executing an upgrade can be very long; plan accordingly.
+
+## Preparing the upgrade
+
+Genestack stores inventory in the `/etc/genestack/inventory` directory. Before running the upgrade you will need to set the **kube_version** variable to your new target version. This variable is generally found within the `/etc/genestack/inventory/group_vars/k8s_cluster/k8s-cluster.yml` file.
+
+> Review all of the group variables within an environment before running a major upgrade. Things change, and you need to be aware of your environment details before running the upgrade.
+
+Once the group variables are set, you can proceed with the upgrade execution.
+
+## Running the upgrade
+
+Running an upgrade with Kubespray is fairly simple and executed via `ansible-playbook`.
+
+Before running the playbook be sure to source your environment variables.
+
+``` shell
+source /opt/genestack/scripts/genestack.rc
+```
+
+Now run the upgrade.
+
+``` shell
+ansible-playbook upgrade-cluster.yml
+``` 
+
+> While the basic command could work, be sure to include any and all flags needed for your environment before running the upgrade.
