@@ -26,6 +26,12 @@ Before running the playbook be sure to source your environment variables.
 source /opt/genestack/scripts/genestack.rc
 ```
 
+Change to the `kubespary` directory.
+
+``` shell
+cd /opt/genestack/submodules/kubespray
+```
+
 Now run the upgrade.
 
 ``` shell
