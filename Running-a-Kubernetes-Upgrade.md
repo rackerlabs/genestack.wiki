@@ -39,3 +39,11 @@ ansible-playbook upgrade-cluster.yml
 ``` 
 
 > While the basic command could work, be sure to include any and all flags needed for your environment before running the upgrade.
+
+### Running an unsafe upgrade
+
+When running an upgrade, it is possible to force the upgrade by running the cluster playbook with the `upgrade_cluster_setup` flag set to **true**. This option is a lot faster, though does introduce the possibility of service disruption during the upgrade operation.
+
+``` shell
+ansible-playbook cluster.yml -e upgrade_cluster_setup=true
+```
