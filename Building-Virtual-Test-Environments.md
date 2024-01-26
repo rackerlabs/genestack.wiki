@@ -4,6 +4,54 @@
 
 The information on this page is only needed when building an environment in Virtual Machines.
 
+## Prerequisites
+
+Take a moment to orient yourself, there are a few items to consider before moving forward to help you get underway.
+
+### Clone Genestack
+
+> Your local genestack repository will be transferred to the eventual launcher instance for convenience (_perfect for development_).
+See [[Getting Started|https://github.com/rackerlabs/genestack/wiki#getting-started]] for an example on how to recursively clone the repository and its submodules.
+
+### Create a VirtualEnv
+
+This is optional but always recommended. There are multiple tools for this, pick your poison.
+
+### Install Ansible Dependencies
+
+> Activate your venv if you're using one.
+
+```
+pip install ansible openstacksdk
+```
+
+### Configure openstack client
+
+The openstacksdk used by the ansible playbook needs a valid configuration to your environment to stand up the test resources.
+
+An example `clouds.yaml` that could be placed in [ansible/playbooks/](../../tree/main/ansible/playbooks):
+
+```
+cache:
+  auth: true
+  expiration_time: 3600
+clouds:
+  dfw:
+    auth:
+      auth_url: https://$YOUR_KEYSTONE_HOST/v3
+      project_name: $YOUR_PROJECT_ID
+      project_domain_name: $YOUR_PROJECT_DOMAIN
+      username: $YOUR_USER
+      password: $YOUR_PASS
+      user_domain_name: $YOUR_USER_DOMAIN
+    region_name:
+      - DFW3
+    interface: public
+    identity_api_version: "3"
+```
+
+See the configuration guide [[here|https://docs.openstack.org/openstacksdk/latest/user/config/configuration.html]] for more examples.
+
 ## Create a Test Environment
 
 > This is used to deploy new infra on an existing OpenStack cloud. If you're deploying on baremetal this document can be skipped.
@@ -23,6 +71,8 @@ cd ansible/playbooks
 ```
 
 Run the test infrastructure deployment.
+
+> Ensure `os_cloud_name` as well as other values within your `infra-deploy.yaml` match a valid cloud name in your openstack configuration as well as resource names within it.
 
 ``` shell
 ansible-playbook -i localhost, infra-deploy.yaml
