@@ -47,3 +47,16 @@ When running an upgrade, it is possible to force the upgrade by running the clus
 ``` shell
 ansible-playbook cluster.yml -e upgrade_cluster_setup=true
 ```
+
+### Post upgrade operations
+
+After running the upgrade it's sometimes a good thing to do some spot checks of your nodes and ensure everything is online, operating normally.
+
+#### Dealing with failure
+
+If an upgrade failed on the first attempt but succeeded on a subsequent run, you may have a node in a `Ready`, but `SchedulingDisabled` state. If you find yourself in this scenario you may need to `uncordon` the node to get things back to operating normally.
+
+``` shell
+kubectl uncordon $NODE
+```
+
