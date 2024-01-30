@@ -96,7 +96,7 @@ The test infrastructure will create the following OpenStack resources.
 
 The result of the playbook will look something like this.
 
-![image](https://github.com/rackerlabs/genestack/assets/2066292/7fdff10b-f147-425b-88a6-9689e53f30f6)
+![image](https://github.com/rackerlabs/genestack/assets/2066292/7c7f4230-256c-4392-9928-767edb2ad0f0)
 
 * The first three nodes within the build playbook will be assumed as controllers
 * The last three nodes will be assumed to be storage nodes with 3 volumes attached to them each
