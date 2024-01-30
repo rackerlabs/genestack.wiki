@@ -82,7 +82,7 @@ Here's an example where all of the cloud defaults have been overridden to use kn
 
 ``` shell
 ansible-playbook -i localhost, infra-deploy.yaml -e os_image_id=Ubuntu-22.04 \
-                                                 -e os_cloud_name=rxt-dfw \
+                                                 -e os_cloud_name=dfw \
                                                  -e os_launcher_flavor=m1.small \
                                                  -e os_node_flavor=m1.large
 ```
