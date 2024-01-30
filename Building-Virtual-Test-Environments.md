@@ -83,8 +83,8 @@ Here's an example where all of the cloud defaults have been overridden to use kn
 ``` shell
 ansible-playbook -i localhost, infra-deploy.yaml -e os_image_id=Ubuntu-22.04 \
                                                  -e os_cloud_name=rxt-dfw \
-                                                 -e os_launcher_flavor=m1.medium \
-                                                 -e os_node_flavor=m1.extra_large
+                                                 -e os_launcher_flavor=m1.small \
+                                                 -e os_node_flavor=m1.large
 ```
 
 The test infrastructure will create the following OpenStack resources.
