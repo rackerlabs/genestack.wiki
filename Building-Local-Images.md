@@ -12,8 +12,7 @@ apt -y install buildah
 
 # Build the ovn integration into the ovn release image. Note the version argument.
 # this option is variable and should be adjusted for your specific needs.
-buildah build -f OctaviaOVN-Containerfile --build-arg VERSION=5.0.0
-
+buildah build -f OctaviaOVN-Containerfile --build-arg VERSION=master-ubuntu_jammy
 # List the local images to get the IP of the new image.
 buildah images
 
