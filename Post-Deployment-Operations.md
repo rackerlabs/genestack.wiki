@@ -390,18 +390,6 @@ openstack --os-cloud default subnet create --subnet-range 10.0.10.0/24 \
                                            l3_subnet
 ```
 
-## Add Octavia Roles to our groups / users
-
-Before users can "use" octavia they'll need to have been given a role. In the following example we're assigning the role `load-balancer_member` to the group `rackspace_users` and ensuring that the role is inherited.
-
-``` shell
-openstack --os-cloud default role add --domain rackspace_cloud_domain \
-                                      --group-domain rackspace_cloud_domain \
-                                      --group rackspace_users \
-                                      --inherited \
-                                      load-balancer_member
-```
-
 > You can validate that the role has been assigned to the group and domain using the `openstack role assignment list`
 
 # Third Party Integration
