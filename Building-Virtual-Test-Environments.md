@@ -109,4 +109,13 @@ The result of the playbook will look something like this.
 
 The lab deployment playbook will build an environment suitable for running Genestack, however, it does not by itself run the full deployment. Once your resources are online, you can login to the "launcher" node and begin running the deployment. To make things fairly simple, the working development directory will be sync'd to the launcher node, along with keys and your generated inventory.
 
+Several additional convenience actions have been taken against the launcher instance to help you get started:
+
+* Inventory added to /etc/hosts file
+* kubectl binary downloaded to `/usr/local/bin/`
+* Execution of the bootstrap script as root with GENESTACK_PRODUCT as openstack-flex
+* The genestack virtualenv will be activated upon root login via .bashrc
+
+That all being said, a good starting place to begin the deployment process would be [page 1](https://github.com/rackerlabs/genestack/wiki/1.-Building-your-Kubernetes-Environment#run-the-genestack-kubernetes-deployment).
+
 > If you're wanting to inspect the generated inventory, you can find it in your home directory.
